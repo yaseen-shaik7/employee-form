@@ -1,0 +1,171 @@
+
+   <!DOCTYPE html>
+<html>
+<head>
+    <style>
+         body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #333;
+      text-align: center;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      width: 350px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    table {
+      width: 80%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #ddd;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+    </style>
+  <title>Employee Management System</title>
+</head>
+<body>
+
+<h2>Employee Form</h2>
+
+<form id="empForm">
+  ID: <input type="text" id="id" required><br><br>
+  Name: <input type="text" id="name" required><br><br>
+  Salary: <input type="number" id="salary" required><br><br>
+
+  Role:
+  <select id="role">
+    <option>Employee</option>
+    <option>Manager</option>
+  </select><br><br>
+
+  Department:
+  <input type="text" id="department"><br><br>
+
+  <button type="submit">Add Employee</button>
+</form>
+
+<hr>
+
+<h2>Employee Table</h2>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Salary</th>
+      <th>Role</th>
+      <th>Department</th>
+    </tr>
+  </thead>
+  <tbody id="employeeTableBody"></tbody>
+</table>
+
+<script>
+// Base Class
+class Employee {
+  constructor(id, name, salary) {
+    this.id = id;
+    this.name = name;
+    this.salary = salary;
+  }
+
+  getRole() {
+    return "Employee";
+  }
+}
+
+// Child Class
+class Manager extends Employee {
+  constructor(id, name, salary, department) {
+    super(id, name, salary);
+    this.department = department;
+  }
+
+  getRole() {
+    return "Manager";
+  }
+
+  getDepartment() {
+    return this.department;
+  }
+}
+
+const form = document.getElementById("empForm");
+const tableBody = document.getElementById("employeeTableBody");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const id = document.getElementById("id").value;
+  const name = document.getElementById("name").value;
+  const salary = document.getElementById("salary").value;
+  const role = document.getElementById("role").value;
+  const department = document.getElementById("department").value;
+
+  let person;
+
+  if (role === "Manager") {
+    person = new Manager(id, name, salary, department);
+  } else {
+    person = new Employee(id, name,salary);
+  }
+
+  const row = `
+    <tr>
+      <td>${person.id}</td>
+      <td>${person.name}</td>
+      <td>${person.salary}</td>
+      <td>${person.getRole()}</td>
+      <td>${person.getDepartment ? person.getDepartment() : "-"}</td>
+    </tr>
+  `;
+
+  tableBody.innerHTML += row;
+  form.reset();
+});
+</script>
+
+</body>
+</html>
